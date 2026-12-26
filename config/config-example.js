@@ -25,6 +25,15 @@ exports.bindaddress = '0.0.0.0';
  */
 exports.wsdeflate = null;
 
+/**
+ * lazysockets - disables eager initialization of network services
+ *  Turn this on if you'd prefer to manually connect Showdown to the network,
+ *  or you intend to run it offline.
+ *
+ * @type {boolean}
+ */
+exports.lazysockets = false;
+
 /*
 // example:
 exports.wsdeflate = {
@@ -180,6 +189,10 @@ exports.crashguard = true;
  *   Don't change this setting - there aren't any other login servers right now
  */
 exports.loginserver = 'http://play.pokemonshowdown.com/';
+/**
+ * Not necessary for newer key algorithms.
+ * @type {string | null}
+ */
 exports.loginserverkeyalgo = "RSA-SHA1";
 exports.loginserverpublickeyid = 4;
 exports.loginserverpublickey = `-----BEGIN PUBLIC KEY-----
@@ -470,6 +483,7 @@ exports.ratedtours = false;
  * appealurl - specify a URL containing information on how users can appeal
  * disciplinary actions on your section. You can also leave this blank, in
  * which case users won't be given any information on how to appeal.
+ * @type {string}
  */
 exports.appealurl = '';
 
@@ -661,9 +675,9 @@ exports.grouplist = [
 		globalGroupInPersonalRoom: '@',
 
 		announce: true,
-		warn: '\u2605u',
+		warn: true,
 		kick: true,
-		mute: '\u2605u',
+		mute: true,
 		lock: true,
 		forcerename: true,
 		timer: true,

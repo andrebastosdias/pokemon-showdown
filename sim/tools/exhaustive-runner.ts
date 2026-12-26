@@ -129,7 +129,7 @@ export class ExhaustiveRunner {
 		if (this.games) process.stdout.write('\r\x1b[K');
 		// Deliberately don't print a `\n` character so that we can overwrite
 		process.stdout.write(
-			`[${this.format}] P:${p.pokemon} I:${p.items} A:${p.abilities} M:${p.moves} = ${this.games}`
+			`[${this.format}] P:${p.pokemon as any} I:${p.items as any} A:${p.abilities as any} M:${p.moves as any} = ${this.games}`
 		);
 	}
 
@@ -137,8 +137,8 @@ export class ExhaustiveRunner {
 		const signatures = new Map();
 		for (const id of pools.items.possible) {
 			const item = dex.data.Items[id];
-			if (item.megaEvolves) {
-				const pokemon = toID(item.megaEvolves);
+			if (item.megaStone) {
+				const pokemon = toID(Object.keys(item.megaStone)[0]);
 				const combo = { item: id };
 				let combos = signatures.get(pokemon);
 				if (!combos) {
