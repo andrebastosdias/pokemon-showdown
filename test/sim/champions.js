@@ -378,7 +378,7 @@ describe('Champions items', () => {
 	});
 
 	describe('Adrenaline Orb', () => {
-		it(`should not activate even if an Ability stopped Intimidate`, () => {
+		it(`should not activate if an Ability stopped Intimidate`, () => {
 			battle = createChampionsBattle({ gameType: 'doubles' }, [[
 				{ species: 'Corviknight', ability: 'mirrorarmor', item: 'adrenalineorb', moves: ['sleeptalk'] },
 				{ species: 'Mamoswine', item: 'adrenalineorb', moves: ['sleeptalk'] },
