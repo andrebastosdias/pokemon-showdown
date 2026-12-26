@@ -639,12 +639,7 @@ export const Items: import('../sim/dex-items').ItemDataTable = {
 		fling: {
 			basePower: 30,
 		},
-		onUseItem(item, pokemon, source, sourceEffect) {
-			return pokemon === source && ['protosynthesis', 'quarkdrive'].includes(sourceEffect.id);
-		},
-		onUse(pokemon, source, sourceEffect) {
-			pokemon.addVolatile(sourceEffect.id);
-		},
+		// implemented in Protosynthesis and Quark Drive
 		onTakeItem(item, source) {
 			if (source.baseSpecies.tags.includes("Paradox")) return false;
 			return true;
